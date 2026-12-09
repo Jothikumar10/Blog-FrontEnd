@@ -1,205 +1,215 @@
-# BlogSphere – Stories That Inspire
+# BlogSphere – Frontend
 
-A modern, responsive, full-stack blog management application built with React.js, Node.js, Express.js, and MySQL. BlogSphere allows users to explore articles, create blog posts, upload images, and manage content through an intuitive interface.
+**Stories That Inspire.**
 
-## 🌟 Features
+BlogSphere is a modern and responsive blog management platform built with React.js and Tailwind CSS. It provides an elegant reading experience with animated UI elements, smooth transitions, and an intuitive interface for creating and managing blog posts.
 
-- **Modern UI:** Professional, responsive design with animations and 3D hover effects.
-- **Authentication:** User registration and login with JWT authentication.
+The frontend communicates with a separate Node.js and Express.js backend through REST APIs.
+
+## ✨ Features
+
+- **Modern UI/UX:** Clean, professional, editorial-style interface.
+- **Responsive Design:** Optimized for mobile, tablet, laptop, and desktop.
+- **3D Animations:** Interactive hover effects and smooth transitions.
+- **User Authentication:** Login and registration with JWT integration.
 - **Blog Management:** Create, view, edit, and delete blog posts.
 - **Image Upload:** Upload and preview featured blog images.
-- **Live Preview:** Preview blog content while creating an article.
-- **Search:** Find blog posts by title or content (if enabled in the frontend).
-- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
-- **REST API:** Backend API built using Express.js.
-- **Database:** MySQL integration for persistent data storage.
+- **Live Blog Preview:** Preview article content while creating a post.
+- **Blog Details:** Dedicated page for reading individual articles.
+- **Search:** Search blog posts (when enabled).
+- **Protected Routes:** Restrict access to blog management pages.
+- **Reusable Components:** Organized React component architecture.
 
 ## 🛠️ Tech Stack
 
-### Frontend
-- React.js
-- Vite
-- Tailwind CSS
-- React Router DOM
-- Axios
-- Framer Motion
-- Lucide React
-
-### Backend
-- Node.js
-- Express.js
-- MySQL
-- MySQL2
-- JWT (JSON Web Token)
-- bcryptjs
-- Multer
-- dotenv
-- CORS
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend library |
+| Vite | Development and build tool |
+| Tailwind CSS | Styling |
+| React Router DOM | Client-side routing |
+| Axios | API communication |
+| Framer Motion | Animations and 3D interactions |
+| Lucide React | Icons |
+| JavaScript | Application logic |
 
 ## 📁 Project Structure
 
 ```text
-BlogSphere/
+BlogSphere-Frontend/
 │
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── assets/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── index.html
-│   └── package.json
+├── public/
+│   └── favicon.svg
 │
-└── backend/
-    ├── config/
-    ├── controllers/
-    ├── middleware/
-    ├── routes/
-    ├── uploads/
-    ├── .env.example
-    ├── server.js
-    └── package.json
+├── src/
+│   ├── api/
+│   │   ├── axios.js
+│   │   ├── authService.js
+│   │   └── blogService.js
+│   │
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Hero.jsx
+│   │   ├── BlogCard.jsx
+│   │   ├── ProtectedRoute.jsx
+│   │   └── DeleteModal.jsx
+│   │
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── About.jsx
+│   │   ├── Login.jsx
+│   │   ├── Register.jsx
+│   │   ├── CreateBlog.jsx
+│   │   ├── EditBlog.jsx
+│   │   └── BlogDetails.jsx
+│   │
+│   ├── assets/
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── index.html
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
 ```
 
-*The structure above is illustrative. Adjust folder names to match your actual repository.*
+*The structure above is illustrative. Adjust filenames and folders to match your actual project.*
 
 ## ⚙️ Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd BlogSphere
+git clone YOUR_FRONTEND_GITHUB_REPOSITORY_URL
+cd BlogSphere-Frontend
 ```
 
-### 2. Frontend Setup
+### 2. Install Dependencies
 
 ```bash
-cd frontend
 npm install
+```
+
+### 3. Configure Backend API
+
+The frontend connects to the BlogSphere backend running on port `5000`.
+
+Configure `src/api/axios.js`:
+
+```javascript
+import axios from "axios";
+
+const API = axios.create({
+  baseURL: "http://localhost:5000/api",
+});
+
+export default API;
+```
+
+Make sure the backend server and MySQL database are running.
+
+### 4. Start the Development Server
+
+```bash
 npm run dev
 ```
 
-Frontend runs at:
+Open the application:
 
 ```text
 http://localhost:5173
 ```
 
-### 3. Backend Setup
+## 📄 Available Pages
 
-Open another terminal:
+| Page | Route | Description |
+|---|---|---|
+| Home | `/` | Browse published blog posts |
+| Blog Details | `/blog/:id` | Read a complete blog article |
+| About | `/about` | Learn about BlogSphere |
+| Login | `/login` | Sign in to your account |
+| Register | `/register` | Create an account |
+| Create Blog | `/create` | Publish a new article |
+| Edit Blog | `/edit/:id` | Update an existing article |
 
-```bash
-cd backend
-npm install
-```
+## 🔗 Backend API Integration
 
-Create a `.env` file in the backend root directory and configure:
-
-```env
-PORT=5000
-CLIENT_URL=http://localhost:5173
-
-DB_HOST=your_database_host
-DB_USER=your_database_user
-DB_PASSWORD=your_database_password
-DB_NAME=blogsphere
-DB_PORT=4000
-
-JWT_SECRET=your_strong_random_secret
-JWT_EXPIRES_IN=1d
-```
-
-Use your actual MySQL or TiDB connection details. Never upload your real `.env` file to GitHub.
-
-Start the backend:
-
-```bash
-npm run dev
-```
-
-Backend runs at:
-
-```text
-http://localhost:5000
-```
-
-## 🗄️ Database Setup
-
-Create a database named `blogsphere`.
-
-### Blogs Table
-
-```sql
-CREATE TABLE blogs (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(255) NOT NULL,
-    description TEXT NOT NULL,
-    category VARCHAR(100) DEFAULT 'General',
-    image VARCHAR(500),
-    author VARCHAR(100) DEFAULT 'Admin',
-    publish_date DATE NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        ON UPDATE CURRENT_TIMESTAMP
-);
-```
-
-### Users Table
-
-```sql
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
-
-## 🔗 API Endpoints
+The frontend uses Axios to communicate with the backend REST API.
 
 ### Authentication
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/register` | Register a user |
-| POST | `/api/auth/login` | Login a user |
-| GET | `/api/auth/me` | Get logged-in user |
+| POST | `/api/auth/register` | User registration |
+| POST | `/api/auth/login` | User login |
+| GET | `/api/auth/me` | Get authenticated user |
 
 ### Blog Management
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/blogs` | Get all blogs |
-| GET | `/api/blogs/:id` | Get blog by ID |
+| GET | `/api/blogs` | Fetch all blogs |
+| GET | `/api/blogs/:id` | Fetch a blog |
 | POST | `/api/blogs` | Create a blog |
 | PUT | `/api/blogs/:id` | Update a blog |
 | DELETE | `/api/blogs/:id` | Delete a blog |
 
-**Note:** Apply JWT authentication middleware to protected endpoints on the backend.
+## 🎨 UI/UX Highlights
 
-## 🔐 Security
+- Animated hero section.
+- Floating blog preview cards.
+- Interactive 3D hover effects.
+- Smooth page transitions.
+- Modern glassmorphism elements.
+- Professional typography and spacing.
+- Animated buttons and navigation.
+- Responsive footer and navigation menu.
 
-- Password hashing using bcryptjs.
-- JWT-based authentication.
-- Environment variables for database credentials and JWT secrets.
-- File upload validation for supported image formats and file sizes.
-- CORS configuration for frontend/backend communication.
+## 🔐 Authentication
+
+- User registration and login.
+- JWT token integration.
+- Token storage in browser local storage.
+- Protected frontend routes.
+- Login and logout state updates.
+
+Backend authorization is also required to secure protected API operations.
+
+## 📦 Production Build
+
+Create an optimized production build:
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+The production files are generated inside the `dist/` directory.
+
+## 🌐 Project Repositories
+
+- **Frontend Repository:** YOUR_FRONTEND_GITHUB_REPOSITORY_URL
+- **Backend Repository:** YOUR_BACKEND_GITHUB_REPOSITORY_URL
 
 ## 🚀 Future Enhancements
 
-- Blog categories and filtering.
 - User profile management.
-- Comments and likes.
+- Blog comments and likes.
 - Rich text editor.
-- Pagination and advanced search.
-- Cloud image storage.
-- Admin dashboard.
+- Advanced search and filtering.
+- Blog categories.
+- Pagination.
+- Dark mode.
+- Deployment and cloud image hosting.
 
 ## 👨‍💻 Author
 
@@ -208,11 +218,11 @@ CREATE TABLE users (
 Aspiring Full Stack Developer
 
 - GitHub: https://github.com/YOUR_GITHUB_USERNAME
-- LinkedIn: Add your LinkedIn profile URL
+- LinkedIn: YOUR_LINKEDIN_PROFILE_URL
 
 ## 📄 License
 
-This project is developed for educational and portfolio purposes.
+This project is developed for educational, internship assessment, and portfolio purposes.
 
 ---
 
