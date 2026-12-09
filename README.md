@@ -217,8 +217,8 @@ The production files are generated inside the `dist/` directory.
 
 Aspiring Full Stack Developer
 
-- GitHub: https://github.com/YOUR_GITHUB_USERNAME
-- LinkedIn: YOUR_LINKEDIN_PROFILE_URL
+- GitHub: https://github.com/https://github.com/Jothikumar10
+- LinkedIn: https://www.linkedin.com/in/jothikumar-r-437b67259 
 
 ## 📄 License
 
