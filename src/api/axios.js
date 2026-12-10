@@ -39,7 +39,7 @@ export const getImageUrl = (imagePath) => {
     );
   }
 
-  // Already a secure URL
+  // Already a production URL
   if (image.startsWith("https://")) {
     return image;
   }
@@ -59,11 +59,12 @@ export const getImageUrl = (imagePath) => {
     return image.replace(/^http:\/\//, "https://");
   }
 
+  // Return other paths unchanged
   return image;
 };
 
 // ------------------------------------
-// EXPORT
+// EXPORT API
 // ------------------------------------
 
 export default API;
