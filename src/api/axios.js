@@ -5,8 +5,7 @@ import axios from "axios";
 // BACKEND SERVER URL
 // ------------------------------------
 
-export const SERVER_URL =
-  "https://blog-backend-2-bflc.onrender.com";
+export const SERVER_URL = "https://blog-backend-2-bflc.onrender.com";
 
 // ------------------------------------
 // AXIOS CONFIGURATION
@@ -15,6 +14,9 @@ export const SERVER_URL =
 const API = axios.create({
   baseURL: `${SERVER_URL}/api`,
   withCredentials: true,
+  headers: {
+    "Accept": "application/json",
+  },
 });
 
 // ------------------------------------
@@ -28,7 +30,11 @@ export const getImageUrl = (imagePath) => {
 
   const image = String(imagePath).trim();
 
-  // Fix old localhost image URLs
+  if (!image) {
+    return "";
+  }
+
+  // Convert old localhost image URLs to production URLs
   if (
     image.startsWith("http://localhost:5000") ||
     image.startsWith("http://127.0.0.1:5000")
@@ -39,9 +45,14 @@ export const getImageUrl = (imagePath) => {
     );
   }
 
-  // Already a production URL
+  // Keep existing HTTPS URLs
   if (image.startsWith("https://")) {
     return image;
+  }
+
+  // Convert other HTTP URLs to HTTPS
+  if (image.startsWith("http://")) {
+    return image.replace(/^http:\/\//, "https://");
   }
 
   // Relative uploads path
@@ -54,9 +65,9 @@ export const getImageUrl = (imagePath) => {
     return `${SERVER_URL}/${image}`;
   }
 
-  // Handle other HTTP URLs
-  if (image.startsWith("http://")) {
-    return image.replace(/^http:\/\//, "https://");
+  // Handle filename only
+  if (!image.includes("/") && image.includes(".")) {
+    return `${SERVER_URL}/uploads/${image}`;
   }
 
   // Return other paths unchanged
