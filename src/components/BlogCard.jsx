@@ -8,18 +8,23 @@ import {
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
+// Import production image URL helper
+import { getImageUrl } from "../api/axios";
+
 const BlogCard = ({ blog }) => {
   const shouldReduceMotion = useReducedMotion();
 
-  const imageUrl = blog.image
-    ? blog.image.startsWith("http")
-      ? blog.image
-      : `http://localhost:5000${
-          blog.image.startsWith("/") ? "" : "/"
-        }${blog.image}`
-    : "";
+  // ------------------------------------
+  // IMAGE URL
+  // ------------------------------------
+
+  const imageUrl = getImageUrl(blog.image);
 
   const formattedDate = blog.publish_date || blog.publishDate;
+
+  // ------------------------------------
+  // READING TIME
+  // ------------------------------------
 
   const wordCount = blog.description
     ? blog.description.trim().split(/\s+/).filter(Boolean).length
@@ -56,6 +61,7 @@ const BlogCard = ({ blog }) => {
         className="relative block overflow-hidden"
       >
         <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-orange-50 to-gray-100">
+
           {imageUrl ? (
             <motion.img
               src={imageUrl}
@@ -67,13 +73,18 @@ const BlogCard = ({ blog }) => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="h-full w-full object-cover"
               onError={(e) => {
-                console.error("Image failed to load:", imageUrl);
+                console.error(
+                  "Image failed to load:",
+                  imageUrl
+                );
+
                 e.currentTarget.style.display = "none";
               }}
             />
           ) : (
             <div className="flex h-full flex-col items-center justify-center text-orange-300">
               <Sparkles size={35} strokeWidth={1.2} />
+
               <span className="mt-3 text-xs font-semibold text-gray-400">
                 No image available
               </span>
@@ -94,11 +105,7 @@ const BlogCard = ({ blog }) => {
           {/* Floating arrow */}
           <motion.div
             initial={false}
-            animate={
-              shouldReduceMotion
-                ? {}
-                : { opacity: 1 }
-            }
+            animate={shouldReduceMotion ? {} : { opacity: 1 }}
             className="absolute bottom-4 right-4 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full border border-white/30 bg-white/90 text-gray-900 opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
           >
             <ArrowUpRight size={20} />
@@ -131,7 +138,8 @@ const BlogCard = ({ blog }) => {
 
         {/* Description */}
         <p className="mt-3 line-clamp-3 min-h-[4.5rem] text-sm leading-7 text-gray-500">
-          {blog.description || "Discover this interesting story on BlogSphere."}
+          {blog.description ||
+            "Discover this interesting story on BlogSphere."}
         </p>
 
         {/* Bottom section */}
@@ -140,13 +148,16 @@ const BlogCard = ({ blog }) => {
           {/* Author */}
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 to-orange-600 text-sm font-black text-white shadow-md shadow-orange-500/20">
-              {(blog.author || "Admin").charAt(0).toUpperCase()}
+              {(blog.author || "Admin")
+                .charAt(0)
+                .toUpperCase()}
             </div>
 
             <div className="min-w-0">
               <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
                 Written by
               </p>
+
               <p className="truncate text-sm font-bold text-gray-800">
                 {blog.author || "Admin"}
               </p>
@@ -159,6 +170,7 @@ const BlogCard = ({ blog }) => {
             className="group/read inline-flex shrink-0 items-center gap-2 rounded-full bg-[#171717] px-4 py-2.5 text-xs font-bold text-white transition-all duration-300 hover:bg-orange-500 hover:shadow-lg hover:shadow-orange-500/20"
           >
             Read story
+
             <ArrowUpRight
               size={15}
               className="transition-transform duration-300 group-hover/read:translate-x-0.5 group-hover/read:-translate-y-0.5"
