@@ -14,12 +14,7 @@ export const SERVER_URL =
 
 const API = axios.create({
   baseURL: `${SERVER_URL}/api`,
-
   withCredentials: true,
-
-  headers: {
-    "Content-Type": "application/json",
-  },
 });
 
 // ------------------------------------
@@ -31,34 +26,44 @@ export const getImageUrl = (imagePath) => {
     return "";
   }
 
-  // Already a complete URL
-  if (imagePath.startsWith("https://")) {
-    return imagePath;
-  }
+  const image = String(imagePath).trim();
 
-  // Convert old localhost image URLs to Render URLs
-  if (imagePath.startsWith("http://localhost:5000")) {
-    return imagePath.replace(
-      "http://localhost:5000",
+  // Fix old localhost image URLs
+  if (
+    image.startsWith("http://localhost:5000") ||
+    image.startsWith("http://127.0.0.1:5000")
+  ) {
+    return image.replace(
+      /^http:\/\/(localhost|127\.0\.0\.1):5000/,
       SERVER_URL
     );
   }
 
-  // Convert relative upload paths
-  if (imagePath.startsWith("/uploads/")) {
-    return `${SERVER_URL}${imagePath}`;
+  // Already a secure URL
+  if (image.startsWith("https://")) {
+    return image;
   }
 
-  // Handle upload paths without leading slash
-  if (imagePath.startsWith("uploads/")) {
-    return `${SERVER_URL}/${imagePath}`;
+  // Relative uploads path
+  if (image.startsWith("/uploads/")) {
+    return `${SERVER_URL}${image}`;
   }
 
-  return imagePath;
+  // Uploads path without leading slash
+  if (image.startsWith("uploads/")) {
+    return `${SERVER_URL}/${image}`;
+  }
+
+  // Handle other HTTP URLs
+  if (image.startsWith("http://")) {
+    return image.replace(/^http:\/\//, "https://");
+  }
+
+  return image;
 };
 
 // ------------------------------------
-// EXPORT API
+// EXPORT
 // ------------------------------------
 
 export default API;
