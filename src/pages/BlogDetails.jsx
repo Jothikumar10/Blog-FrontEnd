@@ -12,10 +12,8 @@ import {
   Edit3,
   Trash2,
   Tag,
-  LoaderCircle,
   BookOpen,
   Sparkles,
-  Clock3,
   AlertCircle,
 } from "lucide-react";
 
@@ -25,6 +23,9 @@ import {
   getBlogById,
   deleteBlog,
 } from "../api/blogService";
+
+// Import production image URL helper
+import { getImageUrl } from "../api/axios";
 
 const BlogDetails = () => {
   const { id } = useParams();
@@ -119,11 +120,8 @@ const BlogDetails = () => {
     return (
       <main className="min-h-screen bg-[#faf9f6] px-5 py-20">
         <div className="mx-auto max-w-4xl animate-pulse">
-
           <div className="mb-10 h-5 w-32 rounded-full bg-gray-200" />
-
           <div className="h-5 w-28 rounded-full bg-orange-100" />
-
           <div className="mt-7 h-12 max-w-2xl rounded-xl bg-gray-200" />
           <div className="mt-4 h-12 max-w-xl rounded-xl bg-gray-200" />
 
@@ -139,7 +137,6 @@ const BlogDetails = () => {
             <div className="h-5 w-full rounded bg-gray-200" />
             <div className="h-5 w-4/5 rounded bg-gray-200" />
           </div>
-
         </div>
       </main>
     );
@@ -149,13 +146,11 @@ const BlogDetails = () => {
   if (error || !blog) {
     return (
       <main className="flex min-h-[75vh] items-center justify-center bg-[#faf9f6] px-5 py-20">
-
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           className="w-full max-w-lg rounded-[2rem] border border-gray-100 bg-white p-8 text-center shadow-xl sm:p-12"
         >
-
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-red-500">
             <AlertCircle size={32} />
           </div>
@@ -175,21 +170,18 @@ const BlogDetails = () => {
             <ArrowLeft size={17} />
             Back to Home
           </Link>
-
         </motion.div>
       </main>
     );
   }
 
-  // Image URL
-  const imageUrl = blog.image
-    ? blog.image.startsWith("http")
-      ? blog.image
-      : `http://localhost:5000${
-          blog.image.startsWith("/") ? "" : "/"
-        }${blog.image}`
-    : "";
+  // ------------------------------------
+  // PRODUCTION IMAGE URL
+  // ------------------------------------
 
+  const imageUrl = getImageUrl(blog.image);
+
+  // Publish date
   const publishDate = blog.publish_date || blog.publishDate;
 
   const formattedDate = publishDate
@@ -238,10 +230,8 @@ const BlogDetails = () => {
           animate="visible"
           className="mx-auto mt-12 max-w-4xl"
         >
-
           {/* Category */}
           <div className="flex flex-wrap items-center gap-3">
-
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.15em] text-orange-600">
               <Tag size={14} />
               {blog.category || "General"}
@@ -251,7 +241,6 @@ const BlogDetails = () => {
               <Sparkles size={14} className="text-orange-400" />
               Featured Story
             </span>
-
           </div>
 
           {/* Title */}
@@ -267,7 +256,6 @@ const BlogDetails = () => {
 
           {/* Metadata */}
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-5 border-y border-gray-200 py-6">
-
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-orange-600">
                 <User size={19} />
@@ -311,14 +299,16 @@ const BlogDetails = () => {
                   {Math.max(
                     1,
                     Math.ceil(
-                      (blog.description || "").trim().split(/\s+/).filter(Boolean).length / 200
+                      (blog.description || "")
+                        .trim()
+                        .split(/\s+/)
+                        .filter(Boolean).length / 200
                     )
                   )}{" "}
                   min read
                 </p>
               </div>
             </div>
-
           </div>
         </motion.header>
 
@@ -339,7 +329,6 @@ const BlogDetails = () => {
             className="mt-10 sm:mt-14"
             style={{ perspective: "1400px" }}
           >
-
             <motion.div
               whileHover={
                 shouldReduceMotion
@@ -357,12 +346,12 @@ const BlogDetails = () => {
               }}
               className="group relative overflow-hidden rounded-[1.5rem] bg-gray-200 shadow-[0_30px_80px_rgba(0,0,0,0.13)] sm:rounded-[2rem]"
             >
-
               <img
                 src={imageUrl}
-                alt={blog.title}
+                alt={blog.title || "Blog image"}
                 className="h-[260px] w-full object-cover transition-transform duration-1000 group-hover:scale-[1.04] sm:h-[400px] md:h-[520px] lg:h-[600px]"
                 onError={(event) => {
+                  event.currentTarget.onerror = null;
                   event.currentTarget.style.display = "none";
                 }}
               />
@@ -373,7 +362,6 @@ const BlogDetails = () => {
                 <BookOpen size={14} />
                 BlogSphere Stories
               </div>
-
             </motion.div>
           </motion.div>
         )}
@@ -386,7 +374,6 @@ const BlogDetails = () => {
           viewport={{ once: true, amount: 0.1 }}
           className="mx-auto max-w-3xl py-12 sm:py-16"
         >
-
           <div className="mb-8 flex items-center gap-3">
             <div className="h-8 w-1 rounded-full bg-orange-500" />
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
@@ -409,10 +396,12 @@ const BlogDetails = () => {
                 <h3 className="font-bold text-gray-900">
                   Thank you for reading!
                 </h3>
+
                 <p className="mt-2 text-sm leading-7 text-gray-600">
                   Every story has the power to inspire a new idea.
                   Keep exploring and discovering more stories on BlogSphere.
                 </p>
+
                 <Link
                   to="/"
                   className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-orange-600 hover:text-orange-700"
@@ -423,7 +412,6 @@ const BlogDetails = () => {
               </div>
             </div>
           </div>
-
         </motion.section>
 
         {/* ARTICLE ACTIONS */}
@@ -434,9 +422,7 @@ const BlogDetails = () => {
           viewport={{ once: true }}
           className="border-t border-gray-200 pt-8"
         >
-
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-
             <Link
               to="/"
               className="group inline-flex items-center gap-2 text-sm font-semibold text-gray-500 transition hover:text-orange-600"
@@ -449,7 +435,6 @@ const BlogDetails = () => {
             </Link>
 
             <div className="flex flex-col gap-3 sm:flex-row">
-
               <motion.div
                 whileHover={shouldReduceMotion ? {} : { y: -3, scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
@@ -474,11 +459,9 @@ const BlogDetails = () => {
                 <Trash2 size={16} />
                 Delete Story
               </motion.button>
-
             </div>
           </div>
         </motion.section>
-
       </article>
 
       {/* DELETE CONFIRMATION */}
@@ -491,7 +474,6 @@ const BlogDetails = () => {
         blogTitle={blog.title}
         loading={deleting}
       />
-
     </main>
   );
 };
